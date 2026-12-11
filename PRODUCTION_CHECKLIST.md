@@ -15,7 +15,7 @@ This repo is Java practice code, not an app that runs for users, so most of the 
 - [ ] No secrets in the repo: `DatabaseUtil.java` has a MySQL root password written in it. Better: read it with
       `System.getenv("DB_PASSWORD")`
 - N/A Logging: practice programs
-- [ ] README: none yet
+- [x] README: what it does, how the code is laid out, how to run it, tech used
 
 ## 2. APIs and web apps, 3. LLM apps, 4. Deploys
 - N/A: no server, no model, not deployed
