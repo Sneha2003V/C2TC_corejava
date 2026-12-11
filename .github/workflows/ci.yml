@@ -1,0 +1,29 @@
+# Compiles the Java files on every push, so a file that stops compiling shows up straight away.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compile every Java file
+        # These two files don't compile yet, so they are left out for now (see PRODUCTION_CHECKLIST.md):
+        #   ArrayListDemo.java  adds an int, a String and a double to a List<Long>
+        #   StudentArray.java   uses Student without importing it from org.tnsif.java
+        # When one is fixed, delete its name from the list below.
+        run: |
+          KNOWN_BROKEN="ArrayListDemo.java StudentArray.java"
+          files=$(ls *.java | grep -v -x -F $(printf -- '-e %s ' $KNOWN_BROKEN))
+          javac -d out -Xlint:none $files
+          echo "Compiled $(echo "$files" | wc -l) files"
